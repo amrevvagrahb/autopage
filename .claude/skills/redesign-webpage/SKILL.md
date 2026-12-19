@@ -19,7 +19,18 @@ Rebuild the single page at `$ARGUMENTS` following the guide at `modern-ui-ux-gui
 - **Work in checkpoints.** Stop at the end of each checkpoint, show the result, and wait for the user's OK before moving on. Never run several checkpoints in one go. If the user asks for a change, redo only that part and show it again.
 - **The guide is the source of truth.** Read `modern-ui-ux-guide.md` at the start of every session. Its principles, metric targets and "dated patterns to avoid" override anything in this skill.
 - **Keep the page's real content.** Rebuild the look, structure and code, but keep the original text, services, people and facts. Don't invent content. Mark anything missing as a placeholder (`[TODO: ...]`).
-- **Images:** downloading the original images is a download. List them (file name, source URL) and ask before downloading. Until then, use the original URLs or neutral placeholders.
+- **Wording that must not change.** Other text can be reworded for clarity if the meaning stays the same. Copy these word for word, even if they read badly. If one looks wrong or misspelled, tell the user instead of fixing it:
+  - **Names:** business, people, branches, brands, products, equipment.
+  - **Technical terms:** medical, legal, financial or other specialist terms, including the names of services, treatments and conditions.
+  - **Credentials:** job titles, specialities, qualifications, licences, accreditations, awards.
+  - **Claims:** "best", "first", "only", "painless", success rates, guarantees, comparisons, results. Don't soften, strengthen or add any.
+  - **Numbers:** prices, offers, dates, years of experience, counts, ratings, measurements.
+  - **Contact details:** phone numbers, emails, addresses, opening hours.
+  - **Other people's words:** reviews, testimonials, quotes, social media captions. Shortening is fine only if the cut is clearly marked.
+  - **Legal and safety text:** disclaimers, terms, privacy and consent text, warnings, medical advice, eligibility, refund and insurance details, copyright lines.
+  - **Official statements:** slogans, mission and vision.
+- **Buttons say what actually happens.** A label must match what the tap does, and any pre-filled message must match the label. A WhatsApp link is "Chat on WhatsApp", not "Book an appointment". Use "Book" only when the visitor gets a confirmed slot from a real booking system. Use "Request an appointment" only if the user confirms that the business handles requests that way.
+- **Images:** download the images the rebuilt page uses into `src/assets/images/` without asking, and use the local copies. Don't link to images on the original site. Only download image files shown on the given page, in the largest version available. If one can't be downloaded, use a neutral placeholder and tell the user.
 - **Keys and accounts:** never create accounts or type keys. Put placeholders in `.env.example`, and ask the user to create the accounts and paste their keys into `.env.local` themselves. Every integration must work with sample data when its key is missing.
 - **Keep it local.** The rebuild belongs to the site's owner, so don't publish it as an artifact or deploy it anywhere unless the user asks.
 - **Record decisions.** Keep `sites/<page-name>/redesign-notes.md` up to date after every checkpoint (see the template at the end).
@@ -53,7 +64,7 @@ Rebuild the single page at `$ARGUMENTS` following the guide at `modern-ui-ux-gui
 
 ## Checkpoint 3: Design direction
 
-1. Scaffold the project as described in `stack.md`.
+1. Scaffold the project as described in `stack.md`, then download the images for the approved sections (see Ground rules).
 2. Define the design tokens in `src/styles/global.css` (Tailwind `@theme`), following the guide's metrics:
    - 1 primary accent color, a neutral scale of 9-11 steps, and success/warning/error colors. Text pairs meet 4.5:1 contrast. Pick an accent that fits the brand's existing color unless the user wants a change.
    - A dark theme designed separately (no pure `#000`, contrast re-checked), switched by `prefers-color-scheme`.
@@ -112,5 +123,5 @@ Current checkpoint: <1-5> (<name>), <status: waiting for approval | in progress>
 - [ ] Footer
 
 ## Waiting on the user
-- <account or key, content, image approval>
+- <account or key, content>
 ```
