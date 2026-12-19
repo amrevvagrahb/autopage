@@ -67,12 +67,16 @@ Rebuild the single page at `$ARGUMENTS` following the guide at `modern-ui-ux-gui
 1. Scaffold the project as described in `stack.md`, then download the images for the approved sections (see Ground rules).
 2. Define the design tokens in `src/styles/global.css` (Tailwind `@theme`), following the guide's metrics:
    - 1 primary accent color, a neutral scale of 9-11 steps, and success/warning/error colors. Text pairs meet 4.5:1 contrast. Pick an accent that fits the brand's existing color unless the user wants a change.
-   - A dark theme designed separately (no pure `#000`, contrast re-checked), switched by `prefers-color-scheme`.
-   - 1-2 font families (prefer a variable font, self-hosted through Fontsource), a type scale at a 1.2-1.25 ratio, body 16px or larger, line-height about 1.5.
+   - One theme only. Add a separately designed dark theme only if the user asks for it.
+   - 1-2 font families (prefer a variable font, self-hosted through Fontsource), a hero headline size and a type scale that follow the guide's Part 2 and the business guide, body line-height about 1.5.
    - A spacing scale on a 4px/8px grid, one corner radius family, a soft shadow scale, and motion durations from the guide's Part 3.
-3. Build the header, the footer and the **first section** (usually the hero) only, with its animation working.
-4. Add a dev server config for the page to `.claude/launch.json` (see `stack.md`), start it with `preview_start`, and screenshot it in light and dark mode at desktop and mobile widths.
-5. **Stop.** Show the screenshots and the token values (as a short table). Screenshots can't show animation, so leave the live page open in the browser pane, give its link, and ask the user to try it at desktop and phone size. Ask for approval of the look before building more.
+3. Build the header and **2-3 different versions of the hero** (the first section), each with its animation working. Nothing else yet.
+   - They must differ clearly in layout, headline font, use of colour and signature moment, not only in details. Make at least one of them bolder than feels safe.
+   - All of them use the same real content and pass the guide's must-pass basics.
+   - Put each on its own temporary page (`src/pages/options/a.astro`, `b.astro`, `c.astro`), with its token changes limited to that page. Give each a short name and one sentence on the idea.
+4. Add a dev server config for the page to `.claude/launch.json` (see `stack.md`), start it with `preview_start`, and screenshot each version at desktop and mobile widths.
+5. **Stop.** Show the versions side by side, say which one you recommend and why. Screenshots can't show animation, so leave the first one open in the browser pane, give the link to each, and ask the user to try them at desktop and phone size. Ask which one to build on. They can also mix parts, such as the layout of A with the colours of B.
+6. After the user picks, move that hero to the real page, put its tokens in `global.css`, delete `src/pages/options/` and any unused fonts, and record the choice in the notes. If they asked for a mix or changes, show the result and get their OK before Checkpoint 4. The footer is built in Checkpoint 4.
 
 ## Checkpoint 4: Build, section by section
 

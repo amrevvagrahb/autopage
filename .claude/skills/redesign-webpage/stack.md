@@ -65,7 +65,7 @@ src/
   components/               # Header, Footer, Hero, Section, Card, Slider, ContactForm, MapEmbed, LiteYouTube, InstagramFeed, Reviews
   layouts/BaseLayout.astro  # <html lang>, meta, skip link, header, footer
   pages/index.astro         # the one page being rebuilt
-  styles/global.css         # @import "tailwindcss"; @theme { tokens }; dark theme
+  styles/global.css         # @import "tailwindcss"; @theme { tokens }
   data/samples/             # sample JSON used when an API key is missing
 ```
 
@@ -105,14 +105,10 @@ In `src/styles/global.css`:
   --color-accent-500: oklch(...);
   --color-neutral-50: oklch(...);   /* ... through 950 */
   --font-sans: "<Font> Variable", system-ui, sans-serif;
-  --text-base: 1rem;                /* scale at a 1.2-1.25 ratio */
+  --text-base: 1rem;                /* sizes follow the guide's Part 2 */
   --spacing: 0.25rem;               /* 4px base grid */
   --radius-card: 1rem;
   --ease-standard: cubic-bezier(.2, 0, 0, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root { /* override the semantic color variables; no pure #000 */ }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,7 +116,7 @@ In `src/styles/global.css`:
 }
 ```
 
-Prefer semantic tokens (`--color-surface`, `--color-text`, `--color-text-muted`, `--color-primary`) that switch between light and dark, so components don't need `dark:` everywhere.
+Prefer semantic tokens (`--color-surface`, `--color-text`, `--color-text-muted`, `--color-primary`) over raw color steps, so the look can change in one place. If the user asks for a dark theme, override these tokens in a `prefers-color-scheme: dark` block, with no pure `#000` and contrast checked again.
 
 ## Slider (Swiper)
 
