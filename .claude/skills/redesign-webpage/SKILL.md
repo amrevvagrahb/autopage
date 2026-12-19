@@ -54,7 +54,7 @@ Rebuild the single page at `$ARGUMENTS` following the guide at `modern-ui-ux-gui
 
 ## Checkpoint 2: Section plan and stack
 
-1. Propose the new section order for the page, what goes in each section, and the page's one primary action (guide principle 4).
+1. Propose the new section order for the page, what goes in each section, and the page's one primary action (guide principle 4). Say which business guide applies and which animation level you suggest (Calm, Lively or Showpiece, see the guide's Part 3), with the signature moment in one line.
 2. Propose the stack. The default is in `stack.md`: Astro, Tailwind, Markdown content collections, Swiper, Formspree + WhatsApp, Google Maps embed, lite YouTube, Behold.so, Google Places reviews at build time.
    - Suggest **Next.js** instead only if the page needs real app logic: patient logins, live booking, dashboards. Say why.
    - Suggest a **headless CMS (Sanity)** only if the user says non-technical staff will edit the content.
@@ -69,10 +69,10 @@ Rebuild the single page at `$ARGUMENTS` following the guide at `modern-ui-ux-gui
    - 1 primary accent color, a neutral scale of 9-11 steps, and success/warning/error colors. Text pairs meet 4.5:1 contrast. Pick an accent that fits the brand's existing color unless the user wants a change.
    - A dark theme designed separately (no pure `#000`, contrast re-checked), switched by `prefers-color-scheme`.
    - 1-2 font families (prefer a variable font, self-hosted through Fontsource), a type scale at a 1.2-1.25 ratio, body 16px or larger, line-height about 1.5.
-   - A spacing scale on a 4px/8px grid, one corner radius family, a soft shadow scale, and motion durations of 150-300ms.
-3. Build the header, the footer and the **first section** (usually the hero) only.
+   - A spacing scale on a 4px/8px grid, one corner radius family, a soft shadow scale, and motion durations from the guide's Part 3.
+3. Build the header, the footer and the **first section** (usually the hero) only, with its animation working.
 4. Add a dev server config for the page to `.claude/launch.json` (see `stack.md`), start it with `preview_start`, and screenshot it in light and dark mode at desktop and mobile widths.
-5. **Stop.** Show the screenshots and the token values (as a short table). Ask for approval of the look before building more.
+5. **Stop.** Show the screenshots and the token values (as a short table). Screenshots can't show animation, so leave the live page open in the browser pane, give its link, and ask the user to try it at desktop and phone size. Ask for approval of the look before building more.
 
 ## Checkpoint 4: Build, section by section
 
@@ -81,7 +81,7 @@ Build the rest of the page in the approved section order. For each section, or a
 1. Put repeated content (doctors, posts, gallery items) in content collections (`src/content/`), and build the section from components.
 2. Use only token values: no one-off hex colors, pixel values or arbitrary Tailwind values (`[...]`) unless there's a reason, noted in a comment.
 3. Every interactive element gets hover, focus-visible and active states. Tap targets are at least 44x44px. Animation respects `prefers-reduced-motion`.
-4. Show it in the browser pane (desktop and mobile screenshots).
+4. Show it in the browser pane (desktop and mobile screenshots), and leave the live page open so the user can try the animation.
 5. **Stop.** Ask "approve, change, or next?"
 
 ## Checkpoint 5: Final check

@@ -1,104 +1,189 @@
-# Modern UI/UX: Principles, Metrics and Trends
+# Web Design Guide
 
-"Modern" is partly subjective. This guide splits it into three layers:
+How to make a business website that people remember and can use easily. This is the main guide, and it applies to every site.
 
-1. **Principles**: lasting ideas that good modern design follows. These change slowly.
-2. **Metrics**: ways to measure how well a site meets those principles.
-3. **Trends**: current visual signals of "modern". These go out of date quickly, so review them every year or so.
+## How to use this guide
+
+1. Read this file first.
+2. Find the business type in the list below and read that guide too. Tell the user which one you picked. If none fits, use this file alone.
+3. If the two disagree, the business guide wins on style. It never overrides the must-pass basics (Part 5) or principle 4.
+
+| Business type | Guide |
+|---|---|
+| Clinics and hospitals (eye, dental, skin, bones, general) | [guides/clinic.md](guides/clinic.md) |
 
 ---
 
 # Part 1: Principles
 
-1. **Fast by default.** The site feels instant, and the user is never left waiting without feedback.
-2. **Works everywhere.** It is mobile-first, fluid across screen sizes, and usable with touch, mouse, keyboard and assistive tech.
-3. **Accessible to everyone.** Accessibility is part of the baseline, not an add-on, and in some places it is a legal requirement.
-4. **Clear hierarchy.** One primary action per view, a clear reading order, and content before decoration.
-5. **Consistency through a system.** Spacing, type, color and components come from shared tokens, not one-off decisions.
-6. **Restraint.** Few fonts, a limited palette, generous whitespace and nothing that competes for attention without a reason.
-7. **Purposeful motion and feedback.** Every interaction gets a response, and motion explains what happened instead of decorating it.
-8. **Craft in the details.** Empty, loading and error states, icons, imagery and alignment all get the same care as the hero section.
-9. **Respect for the user.** No dark patterns, no surprise popups, clear privacy choices and plain language.
-10. **It works for real users.** Real people can finish their tasks quickly and without errors.
+1. **One clear idea.** Every page is built around one idea that comes from what the business does. Someone should remember it after 5 seconds. If the idea would fit any other business, find a better one.
+2. **Bold where it counts.** The first screen makes an impression. The sections below support it and don't compete with it.
+3. **Real over generic.** Real photos, people, places and facts beat stock pictures and filler.
+4. **The main action is always obvious.** One main action per page, visible on the first screen and easy to reach after that. This beats every style rule in this guide.
+5. **Rhythm.** Sections differ in size, density and colour, so scrolling never feels like a list.
+6. **Remove before adding.** If a box, line, icon or label can go without losing meaning, remove it.
+7. **One system.** Colours, sizes, spacing and motion come from shared tokens, even in the boldest sections.
+8. **Motion with a reason.** It guides the eye, gives feedback or carries the main idea. It never makes people wait.
+9. **Respect the visitor.** No tricks, no surprise popups, no autoplaying sound, plain language.
 
 ---
 
-# Part 2: Metrics
+# Part 2: Visual style
 
-## 2.1 Performance
-- **Core Web Vitals**: LCP under 2.5s, INP under 200ms, CLS under 0.1. Run Lighthouse or PageSpeed Insights.
-- **Page weight and requests**: smaller is better. Use WebP/AVIF images, lazy loading and code splitting.
-- **Perceived speed**: skeleton loaders, optimistic updates and smooth transitions instead of full page reloads.
+## Type
+- Make the hero headline huge: about 72-128px on desktop and 40-56px on phones, with a line-height of 0.95-1.1. It must fit without breaking words or pushing the main action off the first screen.
+- The hero headline can break the type scale. Everything else follows one scale, with clear jumps between sizes.
+- Use 1-2 font families. The headline font should have character and suit the business. Don't pick a default font just because it's safe.
+- Body text is at least 16px, with a line-height of about 1.5 and 45-75 characters per line.
 
-## 2.2 Responsiveness and device support
-- No horizontal scroll at any breakpoint, and tap targets of at least 44x44px.
-- Support for `prefers-color-scheme` (dark mode) and `prefers-reduced-motion`.
-- Tested on touch, keyboard and large screens, and on real devices as well as DevTools.
+## Layout
+- No two neighbouring sections share the same layout.
+- At most one card grid per page. Use these instead: a split screen, a full-width photo, a large list, a single big statement, overlapping photo and text, or a horizontal row to swipe through.
+- Include at least one section that fills the screen and one that is nearly empty.
+- Use uneven layouts on purpose. Not everything needs to be centred or split into equal columns.
+- Separate things with space, size and colour before using borders, boxes or shadows.
+- On phones, design the layout again. Don't just stack the desktop version.
 
-## 2.3 Accessibility
-- **WCAG 2.2 AA**: contrast of at least 4.5:1, visible focus states, alt text, proper labels and full keyboard navigation.
-- Audit scores from axe, WAVE or Lighthouse, with 0 critical issues.
+## Photos
+- Show the best photo large, edge to edge where the quality allows. Crop with purpose.
+- Give all photos one consistent look: similar light, colour and crop.
+- Never stretch a small or blurry photo. Show it smaller, or use type and colour instead.
+- Text over a photo needs a solid or darkened area behind it, so it's readable whatever the photo shows.
 
-## 2.4 Visual design and consistency
-- **Visual complexity**: above the fold, aim for 1-2 font families, about 3 type sizes or fewer, and 1 primary accent color.
-- **Palette coherence**: every color comes from tokens, with no one-off hex values. There is a defined neutral scale. Audit with CSS Stats.
-- **Spacing rhythm**: spacing follows a consistent scale (a 4px or 8px grid). A large number of unique margin or padding values is a red flag.
-- **Type scale**: headings follow a modular ratio (1.2-1.25), body text is 16px or larger, line-height is about 1.5, and line length is 45-75 characters.
-- **Layout and alignment**: elements sit on a consistent grid with consistent gutters. Overlay a grid in DevTools to spot stray offsets.
-- **Iconography**: one icon set with uniform stroke weight and size, with no mix of filled and outline styles.
-- **Imagery**: crisp at 2x and 3x DPR, one consistent art direction, and little or no generic stock photography.
-- **Dark mode quality**: adjusted contrast, no pure #000 backgrounds and dimmed images, not just inverted colors.
-- **Micro-interactions**: hover, focus, loading and feedback states on every interactive element, with motion of about 150-300ms.
+## Colour
+- Start from the brand's own colour. Use it in large areas, such as a whole section, not only on buttons.
+- One main colour, one neutral scale, and at most one extra accent.
+- Change the background at least twice down the page to create rhythm.
+- Avoid pure black on pure white. Slightly tinted darks and lights look richer.
 
-## 2.5 Perceived visual appeal
-- **First-impression test**: in a 5-second test, ask users what the site is and how it feels. Users form an aesthetic opinion within about 50ms.
-- **VisAWI** (Visual Aesthetics of Websites Inventory): a validated questionnaire that scores simplicity, diversity, colorfulness and craftsmanship.
-- **Desirability study**: users pick adjectives from Microsoft's Product Reaction Cards and you count how often "modern", "clean", "dated" or "cluttered" come up.
-- **Competitive benchmark**: users rate your site side by side against 3-5 competitor sites and current award-winning sites.
+## Icons and details
+- Use icons only where they help people find or understand something. Use one set, in one style.
+- Pick one corner style (sharp, slightly rounded or very round) and keep to it.
+- Style the small things too: links, focus rings, form errors, text selection and the footer.
 
-## 2.6 Usability outcomes
-- **Task success rate** and **time on task** from usability tests with 5-8 users.
-- **SUS** (System Usability Scale): above 68 is average, and 80 or more is good.
-- **Behavioral analytics**: bounce rate, funnel drop-off, rage clicks and scroll depth (Hotjar, Clarity, FullStory).
-- **Navigation success**: users find key content in 3 clicks or fewer and use search effectively.
-- **Error rate**: form validation failures and dead ends.
+## Dark mode
+Optional. Build it only if the user asks. One good theme beats two average ones.
 
-## 2.7 Trust, tech health and content
-- **Security and trust**: HTTPS, clear consent handling and no dark patterns.
-- **Tech health**: PWA features, SEO and structured data, and a maintained framework instead of legacy code.
-- **Content clarity**: plain language, clear CTAs and a clear value proposition above the fold.
+---
 
-## Quick scorecard
+# Part 3: Motion
 
-| Area | Tool | Target |
+Every site has animation. How much depends on the type of business.
+
+## Levels
+
+| Level | What it includes | Good for |
 |---|---|---|
-| Performance | Lighthouse / PageSpeed | 90+ score, Core Web Vitals all "good" |
-| Accessibility | axe / WAVE | WCAG 2.2 AA, 0 critical issues |
-| Mobile | Chrome DevTools, real devices | No layout breaks, 44px tap targets |
-| Visual consistency | CSS Stats, DevTools grid overlay | Token-only colors, consistent spacing scale, 1-2 fonts |
-| Visual appeal | VisAWI, 5-second test | Above competitor average, "modern" or "clean" are the top adjectives |
-| Usability | User tests + SUS | SUS >= 80 |
-| Behavior | Analytics + heatmaps | Low rage clicks, healthy funnel |
+| **Calm** (the minimum) | Signature moment, 1-2 scroll effects, smooth buttons and menus | Clinics, law firms, finance, schools |
+| **Lively** | Signature moment, 3-4 scroll effects, photo hover effects | Food shops, salons, gyms, hotels |
+| **Showpiece** | Signature moment, animation in most sections, one longer scroll scene | Electronics, fashion, events, creative studios |
+
+- The business guide sets the default level. Without a business guide, start at Lively. The user can move it up or down.
+- Even Calm must be noticeable. If someone scrolls the whole page and sees nothing move, it fails.
+
+## Ideas to pick from
+
+| Where | Ideas |
+|---|---|
+| **Hero** | Headline lines slide into place while staying readable, photo opens up from a small shape, photo comes into focus |
+| **Scrolling** | Photo grows to full width, background colour shifts between sections, large text slides sideways |
+| **Lists** | Hovering over an item brings up its photo (on phones, the photo is simply shown) |
+| **Photos** | Uncovered like a curtain, slow gentle zoom |
+| **Buttons and menus** | Arrow slides, underline draws itself, phone menu opens smoothly |
+
+Pick the ones that suit the business. Don't use the same set on every site.
+
+## Timing
+
+| Type | Duration | Use for |
+|---|---|---|
+| Feedback | 150-300ms | Hover, tap, menus, form states |
+| Reveal | 400-800ms | Content easing in as it's scrolled to |
+| Signature moment | 600-1200ms, or tied to scrolling | One per page, carrying the main idea |
+
+## Rules
+
+- **One signature moment per page.** It comes from what the business does. Higher levels add more supporting effects, never a second signature moment.
+- Vary the effects. The same fade on every section looks like a template.
+- The headline and the main action are readable and tappable from the very start, even while something is animating.
+- Content must be visible without JavaScript. Never leave text hidden because a script failed.
+- Never take over scrolling. Pin at most one section, and keep it short on phones.
+- Animate `transform` and `opacity`. Effects like `filter: blur()` are slow on cheap phones, so use them on one element, once.
+- With `prefers-reduced-motion`, show the finished state straight away. The page must still look complete. This is the only case where a site has no animation.
+- It runs smoothly on an ordinary phone. If an effect stutters, simplify or drop it.
+- Prefer CSS. Add GSAP only when a scroll effect needs it.
 
 ---
 
-# Part 3: Trends
+# Part 4: What to avoid
 
-*Last reviewed: December 2026. Treat these as signals, not rules. A site can follow every principle and still look current without chasing trends.*
-
-## Current markers of "modern"
-- Large, expressive typography, often using variable fonts
-- Bento-grid and card-based layouts with consistent corner radii
-- Subtle depth: soft shadows, and glass or blur effects used sparingly
-- Restrained, scroll-linked animation and native view transitions
-- Polished empty, loading and error states
-- Dark mode as a designed theme, not an afterthought
-- Custom illustrations or 3D elements in place of stock photography
+## Looks like a template
+- Icons inside circles or tinted squares
+- Rows of three or four equal cards, repeated down the page
+- A small label above every heading
+- Every section built as heading, short intro, then grid
+- A pill-shaped badge above the hero headline
+- Everything in rounded boxes with thin borders and soft shadows
+- A purple or blue gradient with no link to the brand
+- A row of statistics that says nothing specific
+- Headlines that could belong to any business
 
 ## Dated patterns to avoid
-- Heavy gradients, bevels and strong drop shadows
-- Auto-rotating carousels and hero sliders
-- Popups on load and auto-playing media
-- Tiny fixed-width layouts and cluttered mega-navigation
-- Parallax overload and slow, decorative animation
-- Generic stock photography
+- Auto-rotating sliders and carousels
+- Text baked into images
+- Popups on load, and media that plays sound by itself
+- Heavy bevels, strong drop shadows and thick frames around photos
+- Parallax on everything
+- Crowded menus and tiny fixed-width layouts
+- Generic stock photos
+
+---
+
+# Part 5: Must-pass basics
+
+These are strict. A page that fails one isn't finished, however good it looks.
+
+- **Speed:** LCP under 2.5s, CLS under 0.1, INP under 200ms. Compress images (WebP or AVIF) and load the ones further down the page only when needed.
+- **Contrast:** at least 4.5:1 for normal text, and 3:1 for large text and for controls.
+- **Phones:** no sideways scrolling of the page. Tap targets are at least 44x44px. Check at 375px wide.
+- **Keyboard:** everything works without a mouse, and the focus is always visible.
+- **Structure:** one h1, no skipped heading levels, useful alt text, and a name on every button and link.
+- **Contact details:** phone numbers and emails are real links.
+- **Consistency:** colours and spacing come from tokens, with spacing on a 4px grid.
+
+---
+
+# Part 6: Quick scorecard
+
+| Area | Target |
+|---|---|
+| Main idea | Can be said in one sentence, and fits only this business |
+| Main action | Visible on the first screen at 375px and on desktop |
+| Hero headline | 72-128px desktop, 40-56px phone |
+| Fonts | 1-2 families |
+| Body text | 16px or larger, line-height about 1.5, 45-75 characters per line |
+| Layout variety | No matching neighbours, at most 1 card grid |
+| Colour | 1 main colour used in large areas, background changes at least twice |
+| Signature moment | Exactly 1, and the page is complete without it |
+| Animation | Matches the chosen level, and is noticeable on one scroll through the page |
+| Template look | 0 items from the Part 4 list |
+| Dated patterns | 0 items from the Part 4 list |
+| Contrast | 0 failures |
+| Tap targets | 0 under 44x44px |
+| Sideways scroll | None at 375px |
+| Headings and alt text | One h1, no skips, 0 missing alt |
+| Core Web Vitals | All "good" (measure after it's online) |
+
+---
+
+# Part 7: Inspiration
+
+Take an idea from these, such as a layout, a transition or a type pairing. Never copy a whole page.
+
+- **Style:** Godly, Awwwards
+- **Business page layouts:** Land-book, Lapa Ninja, SiteInspire
+- **Animation:** Codrops, GSAP showcase
+
+Many award-winning sites are slow or confusing. Borrow the look, then check it against Part 5.
+
+*Last reviewed: December 2026. Check Parts 4 and 7 once a year, because styles change.*
