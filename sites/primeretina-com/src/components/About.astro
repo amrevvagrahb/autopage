@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const photo =
+  'https://www.primeretina.com/wp-content/uploads/elementor/thumbs/Prime-Retina-Hospital-pic-q4y3v20faetn7inzsezag60qwpz3clc3gz8remo7xc.jpg';
+const pillars = [
+  { title: 'Our mission', text: 'To provide quality affordable and comprehensive eye care with state of art facility.', icon: 'target' },
+  { title: 'Our vision', text: 'To become centre for excellence in eye care services.', icon: 'eye' },
+];
+---
+<section aria-labelledby="about-title" class="bg-bg">
+  <div class="mx-auto grid max-w-content items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:py-24">
+    <div class="lg:col-span-5">
+      <img
+        src={photo}
+        alt="Prime Retina Eye Care Centre hospital building with its pharmacy at street level"
+        width="640"
+        height="720"
+        loading="lazy"
+        decoding="async"
+        class="aspect-4/3 w-full rounded-xl object-cover shadow-md sm:aspect-16/10 lg:aspect-8/9"
+      />
+    </div>
+
+    <div class="lg:col-span-7">
+      <SectionHeading id="about-title" eyebrow="About us" title="Prime Retina Eye Care Centre" />
+      <p class="mt-2 text-lg font-semibold text-text">Super Speciality Eye Hospital</p>
+      <p class="mt-4 max-w-prose text-base text-text-muted">
+        Prime Retina provides a variety of ophthalmic treatments under the guidance of highly skilled eye specialists
+        in Hyderabad. Prime Retina takes pride in being the best eye hospital in Hyderabad equipped with modern
+        amenities, specialized eye doctors to provide the best possible patient experience.
+      </p>
+
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {pillars.map((p) => (
+          <li class="rounded-lg border border-border bg-surface p-6">
+            <span class="inline-flex size-10 items-center justify-center rounded-full bg-tint text-tint-text">
+              <Icon name={p.icon} class="size-5" />
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-text">{p.title}</h3>
+            <p class="mt-2 text-base text-text-muted">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <Button href="https://www.primeretina.com/about/" variant="ghost" iconEnd="arrow-right" class="mt-6 -ml-5">More about us</Button>
+    </div>
+  </div>
+</section>

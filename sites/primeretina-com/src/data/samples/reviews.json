@@ -1,0 +1,18 @@
+{
+  "_note": "Sample data: the reviews shown on the live home page (Trustindex widget, Himayatnagar listing) on 2026-12-18. Replaced by Places API data when GOOGLE_PLACES_API_KEY is set.",
+  "placeName": "Prime Retina Eye Care Centre - Himayatnagar",
+  "rating": null,
+  "userRatingCount": 4163,
+  "googleMapsUri": "https://www.primeretina.com/reviews/",
+  "reviews": [
+    { "author": "Narsimha Reddy Patlolla", "rating": 5, "text": "Very good hospital good doctors" },
+    { "author": "Kameswari Burra", "rating": 5, "text": "Hospital and staff are good" },
+    { "author": "Shanthi Reddy", "rating": 5, "text": "Good doctors best eye hospital" },
+    { "author": "Vb raj", "rating": 5, "text": "Prime retina eye hospital is a very good eye hospital\nDr Aravind mam giving good eye treatment" },
+    { "author": "Natwarlal Chawda", "rating": 5, "text": "Best doctors" },
+    { "author": "Ranga Rao Miriyala", "rating": 5, "text": "Very good received thanks" },
+    { "author": "anshu trivedi", "rating": 5, "text": "The doctor was extremely professional, compassionate, and reassuring. The way everything was explained to us and the confidence given to the patient and family .\nthe entire staff for the excellent care and support we received .", "truncated": true },
+    { "author": "Bala Naganjan", "rating": 5, "text": "Excellent service" },
+    { "author": "vikram kumar", "rating": 5, "text": "Excellent" }
+  ]
+}

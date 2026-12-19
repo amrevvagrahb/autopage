@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import { site, quickLinks, socials, formatPhone, telHref, directionsUrl } from '../data/site';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
+const link =
+  'inline-flex min-h-11 min-w-11 items-center gap-2 rounded-sm text-footer-text transition-colors duration-150 hover:text-footer-link active:opacity-80';
+---
+<footer class="border-t border-footer-border bg-footer-bg text-footer-text">
+  <div class="mx-auto grid max-w-content gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+    <div class="lg:col-span-4">
+      <Logo variant="white" class="h-10 w-auto" />
+      <p class="mt-5 max-w-sm text-base text-footer-muted">{site.bio}</p>
+      <h2 class="mt-8 text-sm font-semibold tracking-wide text-footer-muted uppercase">Follow us</h2>
+      <ul class="mt-2 flex flex-wrap gap-x-6">
+        {socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener" class={link}>
+              {s.label}
+              <Icon name="arrow-up-right" class="size-4 text-footer-muted" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <nav aria-labelledby="footer-links" class="lg:col-span-2">
+      <h2 id="footer-links" class="text-lg font-semibold">Quick links</h2>
+      <ul class="mt-3">
+        {quickLinks.map((l) => (
+          <li><a href={l.href} class={link}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {branches.map(({ data }) => (
+      <div class="lg:col-span-3">
+        <h2 class="text-lg font-semibold">{data.name}</h2>
+        <ul class="mt-3">
+          {data.phones.map((p) => (
+            <li>
+              <a href={telHref(p)} class:list={[link, 'tabular-nums']}>
+                <Icon name="phone" class="size-4 text-footer-muted" />
+                {formatPhone(p)}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={`mailto:${data.email}`} class={link}>
+              <Icon name="mail" class="size-4 text-footer-muted" />
+              {data.email}
+            </a>
+          </li>
+        </ul>
+        <address class="mt-3 flex gap-2 text-base text-footer-muted not-italic">
+          <Icon name="map-pin" class="mt-1 size-4 shrink-0" />
+          <span>{data.address}</span>
+        </address>
+        <a href={directionsUrl(data.mapQuery)} target="_blank" rel="noopener" class:list={[link, 'mt-2 font-semibold text-footer-link hover:text-footer-text']}>
+          Get directions
+          <Icon name="arrow-up-right" class="size-4" />
+          <span class="sr-only">to {data.name} (opens Google Maps)</span>
+        </a>
+      </div>
+    ))}
+  </div>
+  <div class="border-t border-footer-border">
+    <p class="mx-auto max-w-content px-4 pt-6 pb-24 text-sm text-footer-muted sm:px-6 sm:pb-6">{site.copyright}</p>
+  </div>
+</footer>

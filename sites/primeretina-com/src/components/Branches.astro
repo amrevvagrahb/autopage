@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import { formatPhone, telHref, directionsUrl, mapEmbedUrl } from '../data/site';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+import Todo from './Todo.astro';
+import { isTodo } from '../lib/todo';
+
+const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
+const row = 'flex gap-3 text-base';
+// mt-0.5 (2px) centres the 20px icon on the first 24px line of text
+const iconCls = 'mt-0.5 size-5 shrink-0 text-text-muted';
+---
+<section id="branches" aria-labelledby="branches-title" class="bg-surface">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <SectionHeading id="branches-title" eyebrow="Visit us" title="Our branches in Hyderabad" />
+
+    <ul class="mt-10 grid gap-6 lg:grid-cols-2">
+      {branches.map(({ data }) => (
+        <li class="flex flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-sm">
+          <div class="aspect-4/3 bg-surface-2 sm:aspect-16/9">
+            <iframe
+              src={mapEmbedUrl(data.mapQuery)}
+              title={`Map of ${data.name}`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="size-full border-0"
+            ></iframe>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-xl font-semibold text-text">{data.name}</h3>
+            <dl class="mt-5 flex flex-col gap-4">
+              <div class={row}>
+                <dt><Icon name="map-pin" class={iconCls} /><span class="sr-only">Address</span></dt>
+                <dd><address class="text-text not-italic">{data.address}</address></dd>
+              </div>
+              <div class={row}>
+                <dt><Icon name="clock" class={iconCls} /><span class="sr-only">Opening hours</span></dt>
+                <dd>{isTodo(data.hours) ? <Todo text={data.hours} /> : <span class="text-text">{data.hours}</span>}</dd>
+              </div>
+              <div class={row}>
+                <dt><Icon name="phone" class={iconCls} /><span class="sr-only">Phone</span></dt>
+                <dd class="-my-3 flex flex-wrap gap-x-4">
+                  {data.phones.map((p) => (
+                    <a href={telHref(p)} class="inline-flex min-h-11 items-center font-semibold text-link tabular-nums hover:underline">{formatPhone(p)}</a>
+                  ))}
+                </dd>
+              </div>
+              <div class={row}>
+                <dt><Icon name="mail" class={iconCls} /><span class="sr-only">Email</span></dt>
+                <dd class="-my-3"><a href={`mailto:${data.email}`} class="inline-flex min-h-11 items-center break-all text-link hover:underline">{data.email}</a></dd>
+              </div>
+            </dl>
+            <div class="mt-auto flex flex-wrap gap-3 pt-6">
+              <Button href={directionsUrl(data.mapQuery)} icon="navigation" external srNote={`to ${data.name} (opens Google Maps)`}>
+                Get directions
+              </Button>
+              <Button href={telHref(data.phones[0])} variant="secondary" icon="phone">
+                Call {data.area}
+              </Button>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

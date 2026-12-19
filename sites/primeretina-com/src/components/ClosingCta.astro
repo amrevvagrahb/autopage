@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import { whatsappUrl, telHref } from '../data/site';
+import Button from './Button.astro';
+
+const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
+---
+<section aria-labelledby="cta-title" class="bg-surface">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <div class="rounded-xl bg-tint px-6 py-12 text-center sm:px-12 lg:py-16">
+      <h2 id="cta-title" class="text-2xl font-bold text-balance text-text sm:text-3xl">Total eye care for all</h2>
+      <p class="mx-auto mt-4 max-w-prose text-lg text-text-muted">We offer a complete range of eye care services to all.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+        <Button href={whatsappUrl} size="lg" icon="message-circle" external srNote="on WhatsApp (opens WhatsApp)">
+          Book an appointment
+        </Button>
+        {branches.map(({ data }) => (
+          <Button href={telHref(data.phones[0])} variant="secondary" size="lg" icon="phone">
+            Call {data.area}
+          </Button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

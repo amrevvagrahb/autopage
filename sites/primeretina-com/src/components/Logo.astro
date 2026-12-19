@@ -1,0 +1,14 @@
+---
+// Logo from the live site. "auto" swaps to the white logo in dark mode; "white" always uses it.
+import { site } from '../data/site';
+interface Props { variant?: 'auto' | 'white'; class?: string }
+const { variant = 'auto', class: className } = Astro.props;
+---
+{variant === 'white' ? (
+  <img src={site.logoWhite} alt="" width="300" height="82" class={className} data-no-dim />
+) : (
+  <picture>
+    <source srcset={site.logoWhite} media="(prefers-color-scheme: dark)" />
+    <img src={site.logo} alt="" width="300" height="82" class={className} data-no-dim />
+  </picture>
+)}

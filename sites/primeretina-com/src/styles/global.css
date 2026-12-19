@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+
+/*
+  Design tokens for the Prime Retina home page.
+  Tailwind's default colour, type, radius and shadow scales are cleared, so only
+  these tokens exist as utilities (no one-off colours by accident).
+  Contrast of every text pair was checked (see redesign-notes.md, Tokens).
+*/
+@theme {
+  /* ---------- Colour scales ---------- */
+  --color-*: initial;
+  --color-white: oklch(1 0 0);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Accent: brand cyan. 400 is the logo colour (#32bedb): decorative only. */
+  --color-accent-50: oklch(0.975 0.02 215);
+  --color-accent-100: oklch(0.945 0.045 215);
+  --color-accent-200: oklch(0.89 0.08 215);
+  --color-accent-300: oklch(0.82 0.11 215);
+  --color-accent-400: oklch(0.742 0.12 215);
+  --color-accent-500: oklch(0.66 0.12 215);
+  --color-accent-600: oklch(0.53 0.1 215);
+  --color-accent-700: oklch(0.46 0.085 215);
+  --color-accent-800: oklch(0.39 0.07 215);
+  --color-accent-900: oklch(0.31 0.055 215);
+  --color-accent-950: oklch(0.24 0.045 215);
+
+  /* Neutral: cool grey, 11 steps. */
+  --color-neutral-50: oklch(0.985 0.003 220);
+  --color-neutral-100: oklch(0.965 0.005 220);
+  --color-neutral-200: oklch(0.925 0.008 220);
+  --color-neutral-300: oklch(0.87 0.01 220);
+  --color-neutral-400: oklch(0.72 0.013 220);
+  --color-neutral-500: oklch(0.58 0.015 220);
+  --color-neutral-600: oklch(0.48 0.015 220);
+  --color-neutral-700: oklch(0.4 0.015 220);
+  --color-neutral-800: oklch(0.32 0.014 220);
+  --color-neutral-900: oklch(0.245 0.012 220);
+  --color-neutral-950: oklch(0.19 0.01 220);
+
+  /* Status */
+  --color-success-400: oklch(0.75 0.15 150);
+  --color-success-600: oklch(0.52 0.13 150);
+  --color-warning-400: oklch(0.82 0.14 80);
+  --color-warning-600: oklch(0.55 0.12 70);
+  --color-error-400: oklch(0.72 0.15 25);
+  --color-error-600: oklch(0.53 0.19 27);
+
+  /* ---------- Semantic colours (light); dark overrides below ---------- */
+  --color-bg: var(--color-white);
+  --color-surface: var(--color-neutral-50);
+  --color-surface-2: var(--color-neutral-100);
+  --color-border: var(--color-neutral-200);
+  --color-text: var(--color-neutral-900);
+  --color-text-muted: var(--color-neutral-600);
+  --color-primary: var(--color-accent-600);
+  --color-primary-hover: var(--color-accent-700);
+  --color-primary-active: var(--color-accent-800);
+  --color-on-primary: var(--color-white);
+  --color-link: var(--color-accent-700);
+  --color-brand: var(--color-accent-400);
+  --color-tint: var(--color-accent-50);
+  --color-tint-text: var(--color-accent-800);
+  --color-focus: var(--color-accent-600);
+  --color-rating: var(--color-warning-600);
+  /* Footer stays dark in both themes */
+  --color-footer-bg: var(--color-neutral-950);
+  --color-footer-text: var(--color-neutral-100);
+  --color-footer-muted: var(--color-neutral-400);
+  --color-footer-link: var(--color-accent-300);
+  --color-footer-border: var(--color-neutral-800);
+
+  /* ---------- Type ---------- */
+  --font-*: initial;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Ratio 1.25 from a 16px base. sm is the one off-ratio step, for meta text only. */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.441rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.052rem;
+  --text-4xl--line-height: 1.05;
+
+  /* ---------- Spacing: 4px grid (p-1 = 4px, p-2 = 8px …) ---------- */
+  --spacing: 0.25rem;
+  --container-content: 75rem; /* 1200px max content width */
+  --container-prose: 40rem; /* ~65 characters per line */
+
+  /* ---------- Radius: one family ---------- */
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ---------- Shadows: soft, tinted ---------- */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px oklch(0.245 0.012 220 / 0.06), 0 1px 3px oklch(0.245 0.012 220 / 0.04);
+  --shadow-md: 0 4px 12px oklch(0.245 0.012 220 / 0.07), 0 2px 4px oklch(0.245 0.012 220 / 0.04);
+  --shadow-lg: 0 16px 40px oklch(0.245 0.012 220 / 0.1), 0 4px 12px oklch(0.245 0.012 220 / 0.05);
+
+  /* ---------- Motion: 150-300ms ---------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+}
+
+/* ---------- Dark theme: designed separately, no pure black ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: var(--color-neutral-950);
+    --color-surface: var(--color-neutral-900);
+    --color-surface-2: var(--color-neutral-800);
+    --color-border: var(--color-neutral-800);
+    --color-text: var(--color-neutral-100);
+    --color-text-muted: var(--color-neutral-400);
+    --color-primary: var(--color-accent-400);
+    --color-primary-hover: var(--color-accent-300);
+    --color-primary-active: var(--color-accent-200);
+    --color-on-primary: var(--color-accent-950);
+    --color-link: var(--color-accent-300);
+    --color-tint: var(--color-accent-950);
+    --color-tint-text: var(--color-accent-200);
+    --color-focus: var(--color-accent-300);
+    --color-rating: var(--color-warning-400);
+    --color-footer-bg: var(--color-neutral-900);
+    --color-footer-border: var(--color-neutral-800);
+    --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+    --shadow-md: 0 4px 12px oklch(0 0 0 / 0.35);
+    --shadow-lg: 0 16px 40px oklch(0 0 0 / 0.45);
+  }
+  /* Dim photos slightly so they don't glare on a dark page */
+  img:not([data-no-dim]) {
+    filter: brightness(0.9);
+  }
+  /* The keyless Google Maps embed has no dark style, so tone it down more */
+  iframe[src*="google.com/maps"] {
+    filter: brightness(0.8) contrast(1.1);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem; /* clears the sticky header for in-page links */
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

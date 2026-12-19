@@ -1,0 +1,13 @@
+---
+// Star rating. The visible stars are decorative; the text equivalent is for screen readers.
+import Icon from './Icon.astro';
+interface Props { rating: number; class?: string }
+const { rating, class: className = 'size-4' } = Astro.props;
+const full = Math.round(rating);
+---
+<span class="inline-flex items-center gap-1">
+  {[1, 2, 3, 4, 5].map((n) => (
+    <Icon name="star" filled={n <= full} class:list={[className, n <= full ? 'text-rating' : 'text-border']} />
+  ))}
+  <span class="sr-only">Rated {rating} out of 5</span>
+</span>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { getReviews } from '../lib/reviews';
+
+const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
+const reviewData = await getReviews();
+const totalReviews = reviewData.places.reduce((n, p) => n + p.count, 0);
+const reviewScope = reviewData.places.length > 1 ? 'Across both branches' : `${reviewData.places[0].branch} branch`;
+const nabhBadge = 'https://www.primeretina.com/wp-content/uploads/2023/04/02.png';
+const items = [
+  { title: 'NABH accredited', text: 'Both branches', badge: nabhBadge },
+  { title: '10 years', text: 'A decade of clearer vision', icon: 'award' },
+  { title: `${totalReviews.toLocaleString('en-IN')} Google reviews`, text: reviewScope, icon: 'star' },
+  { title: `${branches.length} branches`, text: branches.map((b) => b.data.area).join(' & '), icon: 'map-pinned' },
+];
+---
+<section aria-label="Highlights" class="border-b border-border bg-bg">
+  <ul class="mx-auto grid max-w-content grid-cols-2 gap-x-4 gap-y-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:gap-8">
+    {items.map((item) => (
+      <li class="flex items-center gap-3">
+        {item.badge ? (
+          <img src={item.badge} alt="" width="48" height="48" loading="lazy" class="size-10 shrink-0 rounded-full bg-white object-contain p-1 sm:size-12" data-no-dim />
+        ) : (
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-tint-text sm:size-12">
+            <Icon name={item.icon!} class="size-5 sm:size-6" />
+          </span>
+        )}
+        <span class="flex min-w-0 flex-col">
+          <span class="text-base font-semibold text-text sm:text-lg">{item.title}</span>
+          <span class="text-sm text-text-muted">{item.text}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

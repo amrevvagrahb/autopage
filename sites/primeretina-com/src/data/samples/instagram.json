@@ -1,0 +1,31 @@
+{
+  "_note": "The 4 newest posts from the live page's Instagram feed (read 2026-12-18). Images are the live site's cached copies. Alt text describes each image (the live feed used emojis or the full caption).",
+  "profileUrl": "https://www.instagram.com/primeretinaeyecarecentre/",
+  "username": "primeretinaeyecarecentre",
+  "posts": [
+    {
+      "permalink": "https://www.instagram.com/p/Dgww8JYGqrk/",
+      "image": "https://www.primeretina.com/wp-content/uploads/sb-instagram-feed-images/944653350_1096504456739153_7419805899931569214_nfull.webp",
+      "alt": "Nipah virus awareness poster: how it spreads and how to protect yourself",
+      "type": "image"
+    },
+    {
+      "permalink": "https://www.instagram.com/reel/Dgr-sFFodKw/",
+      "image": "https://www.primeretina.com/wp-content/uploads/sb-instagram-feed-images/947900254_18024653252949546_6986175686637647622_nfull.webp",
+      "alt": "Short video from Prime Retina Eye Care Centre",
+      "type": "video"
+    },
+    {
+      "permalink": "https://www.instagram.com/p/Dgp05pHmgas/",
+      "image": "https://www.primeretina.com/wp-content/uploads/sb-instagram-feed-images/934482382_1093519950370937_567137298727456565_nfull.webp",
+      "alt": "Patient testimonial",
+      "type": "image"
+    },
+    {
+      "permalink": "https://www.instagram.com/reel/DgMs_OMozrS/",
+      "image": "https://www.primeretina.com/wp-content/uploads/sb-instagram-feed-images/930014796_18023255846949546_8205314329546571486_nfull.webp",
+      "alt": "Video: Dr. Aravinda Bachu on whether children can wear contact lenses",
+      "type": "video"
+    }
+  ]
+}

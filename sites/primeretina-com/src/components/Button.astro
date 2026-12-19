@@ -1,0 +1,37 @@
+---
+// One button component for every call to action: primary (filled), secondary (outline), ghost.
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  icon?: string;
+  iconEnd?: string; // icon after the label, e.g. an arrow
+  external?: boolean;
+  srNote?: string; // extra text for screen readers, e.g. "(opens WhatsApp)"
+  class?: string;
+}
+const { href, variant = 'primary', size = 'md', icon, iconEnd, external = false, srNote, class: className = '' } = Astro.props;
+
+const base =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap ' +
+  'transition duration-200 ease-standard active:scale-98';
+const sizes = { md: 'px-5 text-base', lg: 'min-h-13 px-7 text-lg' };
+const variants = {
+  primary: 'bg-primary text-on-primary shadow-sm hover:bg-primary-hover hover:shadow-md active:bg-primary-active',
+  secondary: 'border border-border bg-bg text-text hover:border-primary hover:text-link active:bg-surface',
+  ghost: 'text-link hover:bg-tint active:bg-surface-2',
+};
+---
+<a
+  href={href}
+  class:list={['group', base, sizes[size], variants[variant], className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  {icon && <Icon name={icon} class="size-5 shrink-0" />}
+  <span><slot /></span>
+  {iconEnd && <Icon name={iconEnd} class="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />}
+  {srNote && <span class="sr-only">{srNote}</span>}
+</a>

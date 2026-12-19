@@ -1,0 +1,194 @@
+---
+import { nav, site, whatsappUrl } from '../data/site';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const current = 'Home'; // this rebuild is the home page
+const linkBase =
+  'inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-base font-medium text-text ' +
+  'transition-colors duration-150 hover:bg-surface-2 hover:text-link active:bg-border';
+---
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md">
+  <div class="mx-auto flex h-18 max-w-content items-center gap-4 px-4 sm:px-6 lg:h-20">
+    <a href="https://www.primeretina.com/" class="-ml-1 inline-flex min-h-11 shrink-0 items-center rounded-sm px-1">
+      <Logo class="h-9 w-auto lg:h-10" />
+      <span class="sr-only">{site.name}, home</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main" class="ml-auto hidden xl:block">
+      <ul class="flex items-center">
+        {nav.map((item, i) =>
+          item.children ? (
+            <li class="relative" data-dropdown>
+              <button
+                type="button"
+                class:list={[linkBase, 'group cursor-pointer']}
+                aria-expanded="false"
+                aria-controls={`nav-menu-${i}`}
+                data-dropdown-button
+              >
+                {item.label}
+                <Icon name="chevron-down" class="size-4 transition-transform duration-200 group-aria-expanded:rotate-180" />
+              </button>
+              <ul
+                id={`nav-menu-${i}`}
+                hidden
+                class="absolute top-full left-0 mt-2 min-w-56 rounded-lg border border-border bg-bg p-2 shadow-lg"
+              >
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      class="flex min-h-11 items-center rounded-sm px-3 text-base text-text transition-colors duration-150 hover:bg-surface-2 hover:text-link"
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                class:list={[linkBase, item.label === current && 'text-link']}
+                aria-current={item.label === current ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 xl:ml-2">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-base font-semibold whitespace-nowrap text-on-primary shadow-sm transition duration-200 hover:bg-primary-hover hover:shadow-md active:bg-primary-active sm:px-5"
+      >
+        <Icon name="message-circle" class="size-5" />
+        <span><span class="sm:hidden">Book</span><span class="hidden sm:inline">Book appointment</span></span>
+        <span class="sr-only">(opens WhatsApp)</span>
+      </a>
+
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        class="group inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-text transition-colors duration-150 hover:bg-surface-2 active:bg-border xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-button
+      >
+        <Icon name="menu" class="size-6 group-aria-expanded:hidden" />
+        <Icon name="x" class="hidden size-6 group-aria-expanded:block" />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation panel -->
+  <nav
+    id="mobile-menu"
+    aria-label="Main"
+    hidden
+    class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-bg px-4 pt-2 pb-6 sm:px-6 xl:hidden"
+  >
+    <!-- max-h: viewport minus the 4.5rem (h-18) header, so the panel scrolls on small phones -->
+    <ul class="mx-auto max-w-content">
+      {nav.map((item) =>
+        item.children ? (
+          <li class="border-b border-border py-2">
+            <p class="px-3 pt-2 pb-1 text-sm font-semibold tracking-wide text-text-muted uppercase">{item.label}</p>
+            <ul>
+              {item.children.map((child) => (
+                <li>
+                  <a href={child.href} class="flex min-h-12 items-center rounded-sm px-3 text-lg text-text hover:bg-surface-2 hover:text-link active:bg-border">
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li class="border-b border-border">
+            <a
+              href={item.href}
+              class:list={['flex min-h-12 items-center rounded-sm px-3 text-lg font-medium hover:bg-surface-2 hover:text-link active:bg-border', item.label === current ? 'text-link' : 'text-text']}
+              aria-current={item.label === current ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ),
+      )}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Desktop dropdowns: click or hover to open, Escape or click outside to close.
+  const dropdowns = document.querySelectorAll<HTMLElement>('[data-dropdown]');
+  const setOpen = (dd: HTMLElement, open: boolean) => {
+    const button = dd.querySelector<HTMLButtonElement>('[data-dropdown-button]')!;
+    const menu = document.getElementById(button.getAttribute('aria-controls')!)!;
+    button.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  };
+  const closeAll = (except?: HTMLElement) => dropdowns.forEach((d) => d !== except && setOpen(d, false));
+
+  dropdowns.forEach((dd) => {
+    const button = dd.querySelector<HTMLButtonElement>('[data-dropdown-button]')!;
+    let timer: number | undefined;
+    let hoverOpenedAt = 0;
+    button.addEventListener('click', () => {
+      // A mouse click right after hover opened the menu should keep it open, not toggle it shut.
+      if (Date.now() - hoverOpenedAt < 500) return;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      closeAll(dd);
+      setOpen(dd, open);
+    });
+    dd.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (button.getAttribute('aria-expanded') !== 'true') hoverOpenedAt = Date.now();
+      closeAll(dd);
+      setOpen(dd, true);
+    });
+    dd.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      timer = window.setTimeout(() => setOpen(dd, false), 150);
+    });
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget as Node)) setOpen(dd, false);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-dropdown]')) closeAll();
+  });
+
+  // Mobile menu
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+  const setMenu = (open: boolean) => {
+    menuButton.setAttribute('aria-expanded', String(open));
+    mobileMenu.hidden = !open;
+  };
+  menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openDropdown = [...dropdowns].find((d) => d.querySelector('[aria-expanded=true]'));
+    if (openDropdown) {
+      setOpen(openDropdown, false);
+      openDropdown.querySelector<HTMLButtonElement>('[data-dropdown-button]')!.focus();
+    } else if (!mobileMenu.hidden) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  window.matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && setMenu(false));
+</script>

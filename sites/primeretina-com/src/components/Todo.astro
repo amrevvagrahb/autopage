@@ -1,0 +1,12 @@
+---
+// Shows a "[TODO: …]" placeholder in dev only (dashed and labelled), and nothing in production builds.
+// Use isTodo() to decide whether to render real content.
+interface Props { text: string; class?: string }
+const { text, class: className } = Astro.props;
+const label = text.replace(/^\[TODO:?\s*/i, '').replace(/\]$/, '');
+---
+{import.meta.env.DEV && (
+  <span class:list={['inline-block rounded-sm border border-dashed border-warning-600 px-2 text-sm text-warning-600 dark:border-warning-400 dark:text-warning-400', className]}>
+    To do: {label}
+  </span>
+)}

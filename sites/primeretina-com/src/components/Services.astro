@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import Todo from './Todo.astro';
+import { isTodo } from '../lib/todo';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const servicesPage = 'https://www.primeretina.com/services/';
+const card =
+  'group relative flex h-full min-h-32 flex-col rounded-lg border border-border p-5 transition duration-200 ' +
+  'hover:border-primary hover:shadow-md active:bg-surface-2 sm:p-6';
+---
+<section aria-labelledby="services-title" class="bg-bg">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <SectionHeading id="services-title" eyebrow="Our services" title="Complete eye care solutions" />
+
+    <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
+      {services.map(({ data }) => (
+        <li>
+          <a href={servicesPage} class:list={[card, 'bg-surface']}>
+            <span class="flex items-start justify-between gap-3">
+              <span class="inline-flex size-11 items-center justify-center rounded-full bg-tint text-tint-text transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary">
+                <Icon name={data.icon} class="size-5" />
+              </span>
+              <Icon name="arrow-up-right" class="size-5 text-text-muted transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-link" />
+            </span>
+            <span class="mt-4 text-base font-semibold text-text sm:text-lg">{data.title}</span>
+            {isTodo(data.description) ? (
+              <Todo text={data.description} class="mt-2 self-start" />
+            ) : (
+              <span class="mt-2 text-base text-text-muted">{data.description}</span>
+            )}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={servicesPage} class:list={[card, 'bg-tint']}>
+          <span class="inline-flex size-11 items-center justify-center rounded-full bg-bg text-tint-text">
+            <Icon name="plus" class="size-5" />
+          </span>
+          <span class="mt-4 text-base font-semibold text-text sm:text-lg">And more</span>
+          <span class="mt-1 text-base font-semibold text-link">
+            See all services
+            <Icon name="arrow-right" class="ml-1 inline size-4 align-middle transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

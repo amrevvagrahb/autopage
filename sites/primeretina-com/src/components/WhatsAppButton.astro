@@ -1,0 +1,34 @@
+---
+// Floating WhatsApp button. It appears only once the hero (which has its own
+// Book button) has scrolled away, opens nothing by itself, and the footer
+// leaves room for it so it never covers the last line of content.
+// data-[hidden=true]: is an arbitrary variant, needed to style the state set by the script below.
+import { whatsappUrl } from '../data/site';
+import Icon from './Icon.astro';
+---
+<a
+  id="whatsapp-fab"
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener"
+  data-hidden="true"
+  class="fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg transition duration-200 ease-standard hover:bg-primary-hover active:scale-95 active:bg-primary-active data-[hidden=true]:pointer-events-none data-[hidden=true]:translate-y-4 data-[hidden=true]:opacity-0 sm:right-6 sm:bottom-6"
+>
+  <Icon name="message-circle" class="size-7" />
+  <span class="sr-only">Book an appointment on WhatsApp (opens WhatsApp)</span>
+</a>
+<script>
+  const fab = document.getElementById('whatsapp-fab');
+  const hero = document.getElementById('hero-title')?.closest('section');
+  if (fab && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      const hidden = entry.isIntersecting;
+      fab.dataset.hidden = String(hidden);
+      // Keep it out of the tab order while invisible
+      if (hidden) fab.setAttribute('tabindex', '-1');
+      else fab.removeAttribute('tabindex');
+    }).observe(hero);
+  } else if (fab) {
+    fab.dataset.hidden = 'false';
+  }
+</script>

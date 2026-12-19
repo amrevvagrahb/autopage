@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+import Todo from './Todo.astro';
+import { isTodo } from '../lib/todo';
+
+const doctors = (await getCollection('doctors')).sort((a, b) => a.data.order - b.data.order);
+---
+<section aria-labelledby="doctors-title" class="bg-surface">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <SectionHeading
+        id="doctors-title"
+        eyebrow="Our doctors"
+        title="Meet our doctors"
+        intro="Stay connected for expert eye care tips & updates."
+      />
+      <Button href="https://www.primeretina.com/doctors/" variant="secondary" iconEnd="arrow-right" class="self-start sm:self-auto">
+        All doctors
+      </Button>
+    </div>
+
+    <ul class="mt-10 grid gap-6 lg:grid-cols-2">
+      {doctors.map(({ data }) => (
+        <li class="flex flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-sm sm:flex-row">
+          <img
+            src={data.photo}
+            alt={`Portrait of ${data.name}`}
+            width="850"
+            height="460"
+            loading="lazy"
+            decoding="async"
+            class="aspect-16/10 w-full object-cover object-right sm:aspect-auto sm:w-2/5 sm:min-h-72"
+          />
+          <div class="flex flex-1 flex-col justify-center p-6">
+            <h3 class="text-xl font-semibold text-text">{data.name}</h3>
+            {isTodo(data.role) ? <Todo text={data.role} class="mt-2 self-start" /> : <p class="mt-1 text-base font-medium text-link">{data.role}</p>}
+            {data.qualifications &&
+              (isTodo(data.qualifications) ? (
+                <Todo text={data.qualifications} class="mt-2 self-start" />
+              ) : (
+                <p class="mt-2 text-base text-text-muted">{data.qualifications}</p>
+              ))}
+            {data.instagram && (
+              <a
+                href={data.instagram}
+                target="_blank"
+                rel="noopener"
+                class="mt-5 -ml-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-3 font-semibold text-link transition-colors duration-200 hover:bg-tint active:bg-surface-2"
+              >
+                <Icon name="instagram" class="size-5" />
+                Follow on Instagram
+                <span class="sr-only">: {data.name} (opens Instagram)</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

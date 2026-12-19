@@ -1,0 +1,50 @@
+---
+import { getInstagram } from '../lib/instagram';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+import Todo from './Todo.astro';
+
+const feed = await getInstagram();
+---
+<section aria-labelledby="instagram-title" class="bg-bg">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <SectionHeading id="instagram-title" eyebrow="Instagram" title="Follow us on Instagram" />
+      <Button href={feed.profileUrl} variant="secondary" icon="instagram" external srNote="(opens Instagram)" class="self-start sm:self-auto">
+        Follow us
+      </Button>
+    </div>
+    {feed.source === 'sample' && <Todo text="[TODO: sample posts. Add BEHOLD_FEED_ID for the live feed]" class="mt-4" />}
+
+    <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {feed.posts.map((p) => (
+        <li>
+          <a
+            href={p.permalink}
+            target="_blank"
+            rel="noopener"
+            class="group relative block overflow-hidden rounded-lg bg-surface-2 transition duration-200 ease-standard active:scale-98"
+          >
+            <img
+              src={p.image}
+              alt={p.alt}
+              width="640"
+              height="640"
+              loading="lazy"
+              decoding="async"
+              class="aspect-square w-full object-cover transition-transform duration-300 ease-standard group-hover:scale-105"
+            />
+            {p.type !== 'image' && (
+              <span class="absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-full bg-bg/90 text-text shadow-sm">
+                <Icon name={p.type === 'video' ? 'play' : 'images'} class="size-4" />
+                <span class="sr-only">{p.type === 'video' ? 'Video' : 'Several photos'}</span>
+              </span>
+            )}
+            <span class="sr-only">(opens Instagram)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

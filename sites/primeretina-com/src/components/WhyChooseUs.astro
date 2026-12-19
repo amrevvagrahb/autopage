@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const features = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
+const facilities = (await getCollection('facilities')).sort((a, b) => a.data.order - b.data.order);
+// Bento layout: first facility is the large tile, second spans two columns.
+const tile = ['col-span-2 lg:row-span-2', 'col-span-2', '', ''];
+const imgHeight = ['aspect-16/10 lg:aspect-auto lg:flex-1', 'aspect-16/10 lg:aspect-21/9', 'aspect-4/3 sm:aspect-16/10', 'aspect-4/3 sm:aspect-16/10'];
+---
+<section aria-labelledby="why-title" class="bg-surface">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <SectionHeading
+      id="why-title"
+      title="Why choose us?"
+      intro="We are one of the best Retina centers not only in Hyderabad but also in entire Telangana State."
+    />
+
+    <ul class="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
+      {features.map(({ data }) => (
+        <li class="rounded-lg border border-border bg-bg p-6 shadow-sm">
+          <span class="inline-flex size-12 items-center justify-center rounded-full bg-tint text-tint-text">
+            <Icon name={data.icon} class="size-6" />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-text">{data.title}</h3>
+          <p class="mt-2 text-base text-text-muted">{data.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mt-16 text-xl font-semibold text-text">Inside our hospitals</h3>
+    <ul class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      {facilities.map(({ data }, i) => (
+        <li class:list={['flex flex-col overflow-hidden rounded-lg border border-border bg-bg shadow-sm', tile[i]]}>
+          <img
+            src={data.image}
+            alt={data.alt}
+            width="1920"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class:list={['w-full object-cover', imgHeight[i]]}
+          />
+          <div class="p-4 sm:p-5">
+            <p class="text-base font-semibold text-text sm:text-lg">{data.title}</p>
+            {data.detail && <p class="mt-1 text-base text-text-muted">{data.detail}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

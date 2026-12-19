@@ -1,0 +1,25 @@
+---
+// Lucide icons (one outline set, 2px stroke) rendered inline at build time.
+import lucide from '@iconify-json/lucide/icons.json';
+
+interface Props {
+  name: string;
+  class?: string;
+  label?: string; // give a label only when the icon is the sole content of a control
+  filled?: boolean; // fill the shape with the current colour (used for rating stars)
+}
+const { name, class: className = 'size-5', label, filled = false } = Astro.props;
+const set = lucide as { icons: Record<string, { body: string }>; aliases?: Record<string, { parent: string }> };
+const icon = set.icons[name] ?? set.icons[set.aliases?.[name]?.parent ?? ''];
+if (!icon) throw new Error(`Unknown Lucide icon: ${name}`);
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={filled ? icon.body.replace(/fill="none"/g, 'fill="currentColor"') : icon.body}
+/>

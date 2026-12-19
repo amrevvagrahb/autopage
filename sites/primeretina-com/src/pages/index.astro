@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import About from '../components/About.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Services from '../components/Services.astro';
+import Doctors from '../components/Doctors.astro';
+import Reviews from '../components/Reviews.astro';
+import Branches from '../components/Branches.astro';
+import Instagram from '../components/Instagram.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+<BaseLayout>
+  <Hero />
+  <TrustStrip />
+  <About />
+  <WhyChooseUs />
+  <Services />
+  <Doctors />
+  <Reviews />
+  <Branches />
+  <Instagram />
+  <ClosingCta />
+  <WhatsAppButton slot="after" />
+</BaseLayout>

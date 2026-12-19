@@ -1,0 +1,85 @@
+---
+import { getReviews } from '../lib/reviews';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+import Stars from './Stars.astro';
+import Todo from './Todo.astro';
+
+const data = await getReviews();
+// Sample data: show the six fullest reviews. Google data: keep Google's order (most relevant), up to 6.
+const all = data.places.flatMap((p) => p.reviews.map((r) => ({ ...r, branch: p.branch, mapsUri: p.mapsUri })));
+const shown = (data.source === 'sample' ? [...all].sort((a, b) => b.text.length - a.text.length) : all).slice(0, 6);
+const initial = (name: string) => name.trim().charAt(0).toUpperCase();
+---
+<section aria-labelledby="reviews-title" class="bg-bg">
+  <div class="mx-auto max-w-content px-4 py-16 sm:px-6 lg:py-24">
+    <SectionHeading id="reviews-title" eyebrow="Patient reviews" title="Trusted by thousands" />
+    {data.source === 'sample' && (
+      <Todo text="[TODO: sample reviews. Add GOOGLE_PLACES_API_KEY and branch Place IDs for live Google reviews]" class="mt-4" />
+    )}
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      <!-- Summary per branch -->
+      <div class="flex flex-col gap-4 self-start lg:sticky lg:top-24">
+        {data.places.map((p) => (
+          <div class="rounded-xl border border-border bg-tint p-6">
+            <p class="text-sm font-semibold text-tint-text">Google reviews · {p.branch}</p>
+            <p class="mt-3 flex items-baseline gap-3">
+              {p.rating && <span class="text-3xl font-bold text-text">{p.rating.toFixed(1)}</span>}
+              <span class:list={[p.rating ? 'text-lg' : 'text-3xl font-bold', 'text-text']}>
+                {p.count.toLocaleString('en-IN')}
+                <span class="text-lg font-normal text-text-muted"> reviews</span>
+              </span>
+            </p>
+            {p.rating && <Stars rating={p.rating} class="mt-2 size-5" />}
+            <div class="mt-5 flex flex-wrap gap-2">
+              <Button href={p.mapsUri} variant="secondary" iconEnd="arrow-up-right" external srNote="(opens in a new tab)">
+                See all reviews
+              </Button>
+              {p.writeUri && (
+                <Button href={p.writeUri} variant="ghost" external srNote="(opens Google)">Write a review</Button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Review cards -->
+      <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+        {shown.map((r) => (
+          <li>
+            <figure class="flex h-full flex-col rounded-lg border border-border bg-surface p-6">
+              <Stars rating={r.rating} />
+              <blockquote class="mt-3 flex-1 text-base whitespace-pre-line text-text">
+                <p class="line-clamp-6">{r.text}</p>
+              </blockquote>
+              {r.truncated && (
+                <a href={r.mapsUri} target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center self-start text-base font-semibold text-link hover:underline">
+                  Read full review<span class="sr-only"> by {r.author} (opens in a new tab)</span>
+                </a>
+              )}
+              <figcaption class="mt-5 flex items-center gap-3 border-t border-border pt-4">
+                {r.authorPhoto ? (
+                  <img src={r.authorPhoto} alt="" width="40" height="40" loading="lazy" class="size-10 rounded-full" referrerpolicy="no-referrer" />
+                ) : (
+                  <span class="inline-flex size-10 items-center justify-center rounded-full bg-tint text-base font-semibold text-tint-text" aria-hidden="true">
+                    {initial(r.author)}
+                  </span>
+                )}
+                <span class="flex flex-col">
+                  {r.authorUri ? (
+                    <a href={r.authorUri} target="_blank" rel="noopener" class="font-semibold text-text hover:text-link hover:underline">{r.author}</a>
+                  ) : (
+                    <span class="font-semibold text-text">{r.author}</span>
+                  )}
+                  <span class="text-sm text-text-muted">{[r.when, `${r.branch} · Google`].filter(Boolean).join(' · ')}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
